@@ -1,0 +1,29 @@
+[tool.poetry]
+name = "lab8-python-ecosystem"
+version = "0.1.0"
+description = "Лабораторная работа №8: экосистемы Python"
+authors = ["Шишиморов Ярослав Сергеевич <y.shishimorov@gmail.com>"]
+readme = "README.md"
+packages = [{ include = "lab8_ecosystem", from = "src" }]
+
+[tool.poetry.dependencies]
+python = ">=3.10,<4.0"
+fastapi = ">=0.110,<1.0"
+uvicorn = { version = ">=0.29,<1.0", extras = ["standard"] }
+
+[tool.poetry.group.dev.dependencies]
+pytest = ">=8.0,<9.0"
+httpx = ">=0.27,<1.0"
+flake8 = ">=7.0,<8.0"
+
+[tool.poetry.scripts]
+lab8 = "lab8_ecosystem.cli:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[build-system]
+requires = ["poetry-core>=1.8.0"]
+build-backend = "poetry.core.masonry.api"
